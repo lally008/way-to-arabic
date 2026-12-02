@@ -165,7 +165,7 @@ function seed(){
       tarkeeb:[{t:'Jumla Ismiyyah vs Fi\'liyyah',k:'PDF',url:'#'},{t:'Idafa and sifa constructions',k:'Video',url:'#'}],
       ia:[{t:'Short reading passages – set 1',k:'PDF',url:'#'},{t:'Weekly writing prompts',k:'PDF',url:'#'}]
     },
-    quizzes:[
+    Assessments:[
       {id:1,title:'Nahw – Ism, Fi\'l & Harf – Week 1',course:'nahw',start:n-21*DAY,end:n-14*DAY,by:'Ustadh Rukhshan',questions:[
         q('كَتَبَ is a…',['Ism','Fi\'l','Harf','Damir'],1),q('"في" is a…',['Ism','Fi\'l','Harf','Sifa'],2),q('كِتَاب is a…',['Ism','Fi\'l','Harf','Amr'],0),q('Which one is a Harf?',['مَسْجِد','ذَهَبَ','مِنْ','طَالِب'],2)]},
       {id:2,title:'Sarf – Madi patterns – Week 1',course:'sarf',start:n-21*DAY,end:n-14*DAY,by:'Ustadh Rukhshan',questions:[
@@ -182,13 +182,13 @@ function seed(){
         q('Translate: ذَهَبَ الطَّالِبُ إِلَى المَسْجِدِ',['The student went to the mosque','The student read the book','The teacher wrote','The mosque is big'],0),q('Choose the correct Arabic: "The book is on the table"',['الكِتَابُ عَلَى الطَّاوِلَةِ','الكِتَابُ فِي البَيْتِ','الطَّاوِلَةُ كِتَابٌ','كِتَابٌ مِنَ المَاءِ'],0)]}
     ],
     results:[
-      {id:1,quizId:1,student:'student',answers:[1,2,0,2],date:n-15*DAY},
-      {id:2,quizId:2,student:'student',answers:[0,0,1],date:n-16*DAY},
-      {id:3,quizId:1,student:'omar',answers:[1,2,1,2],date:n-16*DAY},
-      {id:4,quizId:2,student:'omar',answers:[0,1,1],date:n-15*DAY},
-      {id:5,quizId:3,student:'omar',answers:[0,0,1,1],date:n-8*DAY},
-      {id:6,quizId:1,student:'sara',answers:[1,2,0,2],date:n-17*DAY},
-      {id:7,quizId:3,student:'sara',answers:[0,0,1,0],date:n-9*DAY}
+      {id:1,AssessmentId:1,student:'student',answers:[1,2,0,2],date:n-15*DAY},
+      {id:2,AssessmentId:2,student:'student',answers:[0,0,1],date:n-16*DAY},
+      {id:3,AssessmentId:1,student:'omar',answers:[1,2,1,2],date:n-16*DAY},
+      {id:4,AssessmentId:2,student:'omar',answers:[0,1,1],date:n-15*DAY},
+      {id:5,AssessmentId:3,student:'omar',answers:[0,0,1,1],date:n-8*DAY},
+      {id:6,AssessmentId:1,student:'sara',answers:[1,2,0,2],date:n-17*DAY},
+      {id:7,AssessmentId:3,student:'sara',answers:[0,0,1,0],date:n-9*DAY}
     ],
     vocab:[
       {id:1,student:'student',word:'بَيْت',meaning:'House',date:'2026-10-20',remarks:''},
@@ -196,7 +196,7 @@ function seed(){
       {id:3,student:'student',word:'مَسْجِد',meaning:'Mosque',date:'2026-10-27',remarks:'Revise plural'}
     ],
     notes:[
-      {id:1,text:'Assalamu alaikum! Week 3 quizzes are now open. Please complete them before Tuesday.',date:n-1*DAY,by:'Ustadh Rukhshan'},
+      {id:1,text:'Assalamu alaikum! Week 3 Assessments are now open. Please complete them before Tuesday.',date:n-1*DAY,by:'Ustadh Rukhshan'},
       {id:2,text:'Live Q&A session on Nahw this Friday after Isha (GMT+3).',date:n-3*DAY,by:'Ustadh Rukhshan'}
     ],
     feedback:[{id:1,student:'omar',text:'Could we have more practice sheets for I\'rab?',date:n-4*DAY}],
@@ -227,13 +227,13 @@ const fmt=t=>new Date(t).toLocaleString('en-GB',{day:'2-digit',month:'2-digit',y
 const fmtD=t=>new Date(t).toLocaleDateString('en-GB');
 const course=id=>COURSES.find(c=>c.id===id);
 const cname=id=>{const c=course(id);return c?`${c.en} <span class="ar">/ ${c.ar}</span>`:id};
-const quiz=id=>db.quizzes.find(x=>x.id===id);
+const Assessment=id=>db.Assessments.find(x=>x.id===id);
 const status=z=>{const n=Date.now();return n<z.start?'up':n>z.end?'exp':'act'};
-const pctOf=r=>{const z=quiz(r.quizId);const s=r.answers.filter((a,i)=>a===z.questions[i].ans).length;return{score:s,total:z.questions.length,pct:Math.round(s/z.questions.length*10000)/100}};
+const pctOf=r=>{const z=Assessment(r.AssessmentId);const s=r.answers.filter((a,i)=>a===z.questions[i].ans).length;return{score:s,total:z.questions.length,pct:Math.round(s/z.questions.length*10000)/100}};
 const pc=p=>p>70?'g':p>=25?'o':'r';
 const students=()=>db.users.filter(u=>u.role==='student');
 const resultsOf=u=>db.results.filter(r=>r.student===u).sort((a,b)=>b.date-a.date);
-const courseAvg=(u,cid)=>{const rs=resultsOf(u).filter(r=>quiz(r.quizId)&&quiz(r.quizId).course===cid);if(!rs.length)return null;return rs.reduce((a,r)=>a+pctOf(r).pct,0)/rs.length};
+const courseAvg=(u,cid)=>{const rs=resultsOf(u).filter(r=>Assessment(r.AssessmentId)&&Assessment(r.AssessmentId).course===cid);if(!rs.length)return null;return rs.reduce((a,r)=>a+pctOf(r).pct,0)/rs.length};
 const uname=u=>(db.users.find(x=>x.u===u)||{}).name||u;
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2400)}
 function openModal(title,html,w){ $('#modal').style.maxWidth=w||'760px'; $('#modal').innerHTML=`<header><h3>${title}</h3><button onclick="closeModal()">×</button></header><div class="mb">${html}</div>`;$('#mbg').style.display='flex'}
@@ -258,8 +258,8 @@ try{if(localStorage.getItem('Al-Fatir_dark')==='1')document.body.classList.add('
 
 /* ============ NAV ============ */
 const NAV={
- student:[['home','🏠','Overview'],['courses','📘','My Courses'],['quizzes','📝','Quizzes'],['progress','📈','Quiz Progress'],['cprogress','📊','Course Progress'],['vocab','🔤','Vocabulary Tracker'],['glossary','❓','Glossary'],['feedback','💬','Feedback'],['account','🔑','Change Password']],
- teacher:[['thome','🏠','Overview'],['tstudents','🎓','Students'],['tcourses','📘','Courses & Materials'],['tquizzes','📝','Quizzes'],['tresults','📈','Results'],['tnotes','🔔','Announcements'],['tglossary','❓','Glossary'],['tfeedback','💬','Student Feedback'],['account','🔑','Change Password']]
+ student:[['home','🏠','Overview'],['courses','📘','My Courses'],['Assessments','📝','Assessments'],['progress','📈','Assessment Progress'],['cprogress','📊','Course Progress'],['vocab','🔤','Vocabulary Tracker'],['glossary','❓','Glossary'],['feedback','💬','Feedback'],['account','🔑','Change Password']],
+ teacher:[['thome','🏠','Overview'],['tstudents','🎓','Students'],['tcourses','📘','Courses & Materials'],['tAssessments','📝','Assessments'],['tresults','📈','Results'],['tnotes','🔔','Announcements'],['tglossary','❓','Glossary'],['tfeedback','💬','Student Feedback'],['account','🔑','Change Password']]
 };
 function boot(){
   $('#login').style.display='none';$('#app').style.display='block';
@@ -294,35 +294,35 @@ function delGloss(i){db.glossary.splice(i,1);save();render()}
 const VIEWS={
  home(){
   const rs=resultsOf(me.u), avg=rs.length?rs.reduce((a,r)=>a+pctOf(r).pct,0)/rs.length:0;
-  const pend=db.quizzes.filter(z=>status(z)==='act'&&!db.results.some(r=>r.quizId===z.id&&r.student===me.u));
-  const missed=db.quizzes.filter(z=>status(z)==='exp'&&!db.results.some(r=>r.quizId===z.id&&r.student===me.u));
+  const pend=db.Assessments.filter(z=>status(z)==='act'&&!db.results.some(r=>r.AssessmentId===z.id&&r.student===me.u));
+  const missed=db.Assessments.filter(z=>status(z)==='exp'&&!db.results.some(r=>r.AssessmentId===z.id&&r.student===me.u));
   return panel(`Assalam o Alaikum ${esc(me.name)}`,`السلام عليكم ${esc(me.name)}`,`
    <div class="grid g4">
-     <div class="stat"><b>${rs.length}</b><small>Quizzes completed</small></div>
+     <div class="stat"><b>${rs.length}</b><small>Assessments completed</small></div>
      <div class="stat"><b>${avg.toFixed(1)}%</b><small>Average score</small></div>
-     <div class="stat"><b>${pend.length}</b><small>Pending quizzes</small></div>
-     <div class="stat"><b>${missed.length}</b><small>Missed quizzes</small></div>
+     <div class="stat"><b>${pend.length}</b><small>Pending Assessments</small></div>
+     <div class="stat"><b>${missed.length}</b><small>Missed Assessments</small></div>
    </div>`)+
   panel('🔔 Notifications','',db.notes.length?db.notes.sort((a,b)=>b.date-a.date).map(n=>`<div class="note">${esc(n.text)}<small>${esc(n.by)} · ${fmt(n.date)}</small></div>`).join(''):'<div class="empty">No notifications.</div>')+
-  panel('Assigned / Pending Quizzes','مقرر کردہ کوئز',pend.length?`<div class="tw"><table><thead><tr><th>Quiz</th><th>Ends</th><th>Action</th></tr></thead><tbody>${pend.map(z=>`<tr><td>${esc(z.title)}</td><td>${fmt(z.end)}</td><td><button class="btn" onclick="takeQuiz(${z.id})">Take Quiz</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">🎉 You are all caught up.</div>')+
+  panel('Assigned / Pending Assessments','مقرر کردہ کوئز',pend.length?`<div class="tw"><table><thead><tr><th>Assessment</th><th>Ends</th><th>Action</th></tr></thead><tbody>${pend.map(z=>`<tr><td>${esc(z.title)}</td><td>${fmt(z.end)}</td><td><button class="btn" onclick="takeAssessment(${z.id})">Take Assessment</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">🎉 You are all caught up.</div>')+
   panel('Course Snapshot','',`<div class="bars">${COURSES.map(c=>`<div class="r"><span>${c.en}</span>${bar(courseAvg(me.u,c.id))}</div>`).join('')}</div>${legend}`);
  },
  courses(){
   return panel('Assigned Courses','المقررات الدراسية',`<div class="tw"><table><thead><tr><th>Course Name (EN)</th><th>Course Name (AR)</th><th>Description</th><th>Action</th></tr></thead><tbody>${COURSES.map(c=>`<tr><td>${c.en}</td><td class="ar" style="font-size:20px">${c.ar}</td><td>${c.sub}</td><td><button class="btn" onclick="showMaterials('${c.id}')">View Course Materials</button></td></tr>`).join('')}</tbody></table></div>`);
  },
- quizzes(){
-  const mine=z=>db.results.some(r=>r.quizId===z.id&&r.student===me.u);
-  const act=db.quizzes.filter(z=>status(z)==='act'&&!mine(z)), up=db.quizzes.filter(z=>status(z)==='up'), miss=db.quizzes.filter(z=>status(z)==='exp'&&!mine(z));
-  return panel('Assigned / Pending Quizzes','مقرر کردہ کوئز',(act.length?`<div class="tw"><table><thead><tr><th>Quiz Title</th><th>Course</th><th>Start</th><th>End</th><th>Prepared By</th><th>Action</th></tr></thead><tbody>${act.map(z=>`<tr><td>${esc(z.title)}</td><td>${course(z.course).en}</td><td>${fmt(z.start)}</td><td>${fmt(z.end)}</td><td>${esc(z.by)}</td><td><button class="btn" onclick="takeQuiz(${z.id})">Take Quiz</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No pending quizzes.</div>')+`<p style="text-align:center"><b>All times are in GMT +3 (Makkah Time)</b></p>`)+
-  (up.length?panel('Upcoming Quizzes','',`<div class="tw"><table><thead><tr><th>Quiz</th><th>Opens</th></tr></thead><tbody>${up.map(z=>`<tr><td>${esc(z.title)}</td><td>${fmt(z.start)}</td></tr>`).join('')}</tbody></table></div>`):'')+
-  panel('Missed / Expired Quizzes','',miss.length?`<div class="tw"><table><thead><tr><th>Quiz Title</th><th>Assigned On</th><th>Expired On</th><th>Status</th></tr></thead><tbody>${miss.map(z=>`<tr><td>${esc(z.title)}</td><td>${fmt(z.start)}</td><td>${fmt(z.end)}</td><td><span class="badge exp">Expired</span></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Nothing missed. Mashallah!</div>');
+ Assessments(){
+  const mine=z=>db.results.some(r=>r.AssessmentId===z.id&&r.student===me.u);
+  const act=db.Assessments.filter(z=>status(z)==='act'&&!mine(z)), up=db.Assessments.filter(z=>status(z)==='up'), miss=db.Assessments.filter(z=>status(z)==='exp'&&!mine(z));
+  return panel('Assigned / Pending Assessments','مقرر کردہ کوئز',(act.length?`<div class="tw"><table><thead><tr><th>Assessment Title</th><th>Course</th><th>Start</th><th>End</th><th>Prepared By</th><th>Action</th></tr></thead><tbody>${act.map(z=>`<tr><td>${esc(z.title)}</td><td>${course(z.course).en}</td><td>${fmt(z.start)}</td><td>${fmt(z.end)}</td><td>${esc(z.by)}</td><td><button class="btn" onclick="takeAssessment(${z.id})">Take Assessment</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No pending Assessments.</div>')+`<p style="text-align:center"><b>All times are in GMT +3 (Makkah Time)</b></p>`)+
+  (up.length?panel('Upcoming Assessments','',`<div class="tw"><table><thead><tr><th>Assessment</th><th>Opens</th></tr></thead><tbody>${up.map(z=>`<tr><td>${esc(z.title)}</td><td>${fmt(z.start)}</td></tr>`).join('')}</tbody></table></div>`):'')+
+  panel('Missed / Expired Assessments','',miss.length?`<div class="tw"><table><thead><tr><th>Assessment Title</th><th>Assigned On</th><th>Expired On</th><th>Status</th></tr></thead><tbody>${miss.map(z=>`<tr><td>${esc(z.title)}</td><td>${fmt(z.start)}</td><td>${fmt(z.end)}</td><td><span class="badge exp">Expired</span></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Nothing missed. Mashallah!</div>');
  },
  progress(){
   const rs=resultsOf(me.u);
-  return panel('Weekly Quiz Progress Report','کوئز کی پیشرفت رپورٹ',rs.length?`<div class="tw"><table><thead><tr><th>Quiz Name</th><th>Course</th><th>Submitted</th><th>Score</th><th>Percentage</th><th>View Result</th></tr></thead><tbody>${rs.map(r=>{const z=quiz(r.quizId),p=pctOf(r);return `<tr><td>${esc(z.title)}</td><td>${course(z.course).en}</td><td>${fmt(r.date)}</td><td>${p.score}/${p.total}</td><td class="${pc(p.pct)}">${p.pct.toFixed(2)}%</td><td><button class="btn blue" onclick="showResult(${r.id})">Show Quiz</button></td></tr>`}).join('')}</tbody></table></div><p style="color:#c0203a;font-weight:700;text-align:center;margin-top:18px">For wrong quiz answers, kindly contact your teacher or group leader.</p>`:'<div class="empty">You have not taken any quiz yet.</div>');
+  return panel('Weekly Assessment Progress Report','کوئز کی پیشرفت رپورٹ',rs.length?`<div class="tw"><table><thead><tr><th>Assessment Name</th><th>Course</th><th>Submitted</th><th>Score</th><th>Percentage</th><th>View Result</th></tr></thead><tbody>${rs.map(r=>{const z=Assessment(r.AssessmentId),p=pctOf(r);return `<tr><td>${esc(z.title)}</td><td>${course(z.course).en}</td><td>${fmt(r.date)}</td><td>${p.score}/${p.total}</td><td class="${pc(p.pct)}">${p.pct.toFixed(2)}%</td><td><button class="btn blue" onclick="showResult(${r.id})">Show Assessment</button></td></tr>`}).join('')}</tbody></table></div><p style="color:#c0203a;font-weight:700;text-align:center;margin-top:18px">For wrong Assessment answers, kindly contact your teacher or group leader.</p>`:'<div class="empty">You have not taken any Assessment yet.</div>');
  },
  cprogress(){
-  return panel('Overall Course Quiz Progress','کورس کی پیشرفت',`<div class="tw"><table><thead><tr><th>Course Name</th><th>Quizzes Taken</th><th>Average Percentage</th></tr></thead><tbody>${COURSES.map(c=>{const a=courseAvg(me.u,c.id);const n=resultsOf(me.u).filter(r=>quiz(r.quizId).course===c.id).length;return `<tr><td>${c.en} <span class="ar">/ ${c.ar}</span></td><td>${n}</td>${a==null?'<td class="n">No progress yet</td>':`<td class="${pc(a)}">${a.toFixed(2)}%</td>`}</tr>`}).join('')}</tbody></table></div>${legend}`);
+  return panel('Overall Course Assessment Progress','کورس کی پیشرفت',`<div class="tw"><table><thead><tr><th>Course Name</th><th>Assessments Taken</th><th>Average Percentage</th></tr></thead><tbody>${COURSES.map(c=>{const a=courseAvg(me.u,c.id);const n=resultsOf(me.u).filter(r=>Assessment(r.AssessmentId).course===c.id).length;return `<tr><td>${c.en} <span class="ar">/ ${c.ar}</span></td><td>${n}</td>${a==null?'<td class="n">No progress yet</td>':`<td class="${pc(a)}">${a.toFixed(2)}%</td>`}</tr>`}).join('')}</tbody></table></div>${legend}`);
  },
  vocab(){
   const L=db.vocab.filter(v=>v.student===me.u).sort((a,b)=>b.id-a.id), goal=500, p=Math.min(100,L.length/goal*100);
@@ -340,18 +340,18 @@ const VIEWS={
 
 /* ============ TEACHER VIEWS ============ */
  thome(){
-  const act=db.quizzes.filter(z=>status(z)==='act').length;
+  const act=db.Assessments.filter(z=>status(z)==='act').length;
   const avg=db.results.length?db.results.reduce((a,r)=>a+pctOf(r).pct,0)/db.results.length:0;
   const recent=[...db.results].sort((a,b)=>b.date-a.date).slice(0,6);
   return panel(`Assalam o Alaikum ${esc(me.name)}`,`السلام عليكم`,`<div class="grid g4">
     <div class="stat"><b>${students().length}</b><small>Students</small></div>
-    <div class="stat"><b>${act}</b><small>Active quizzes</small></div>
+    <div class="stat"><b>${act}</b><small>Active Assessments</small></div>
     <div class="stat"><b>${avg.toFixed(1)}%</b><small>Class average</small></div>
     <div class="stat"><b>${db.feedback.length}</b><small>Feedback messages</small></div></div>
-    <div style="margin-top:18px" class="row"><button class="btn" onclick="quizForm()">+ Create Quiz</button><button class="btn amber" onclick="go('tnotes')">📢 Post Announcement</button><button class="btn blue" onclick="studentForm()">+ Add Student</button></div>`)+
+    <div style="margin-top:18px" class="row"><button class="btn" onclick="AssessmentForm()">+ Create Assessment</button><button class="btn amber" onclick="go('tnotes')">📢 Post Announcement</button><button class="btn blue" onclick="studentForm()">+ Add Student</button></div>`)+
   `<div class="grid g2">`+
-  panel('Class Performance by Course','',`<div class="bars">${COURSES.map(c=>{const rs=db.results.filter(r=>quiz(r.quizId)&&quiz(r.quizId).course===c.id);const a=rs.length?rs.reduce((x,r)=>x+pctOf(r).pct,0)/rs.length:null;return `<div class="r"><span>${c.en}</span>${bar(a)}</div>`}).join('')}</div>${legend}`)+
-  panel('Recent Submissions','',recent.length?`<div class="tw"><table><thead><tr><th>Student</th><th>Quiz</th><th>%</th></tr></thead><tbody>${recent.map(r=>{const p=pctOf(r);return `<tr><td>${esc(uname(r.student))}</td><td style="font-size:13px">${esc(quiz(r.quizId).title)}</td><td class="${pc(p.pct)}">${p.pct.toFixed(0)}%</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">No submissions yet.</div>')+`</div>`;
+  panel('Class Performance by Course','',`<div class="bars">${COURSES.map(c=>{const rs=db.results.filter(r=>Assessment(r.AssessmentId)&&Assessment(r.AssessmentId).course===c.id);const a=rs.length?rs.reduce((x,r)=>x+pctOf(r).pct,0)/rs.length:null;return `<div class="r"><span>${c.en}</span>${bar(a)}</div>`}).join('')}</div>${legend}`)+
+  panel('Recent Submissions','',recent.length?`<div class="tw"><table><thead><tr><th>Student</th><th>Assessment</th><th>%</th></tr></thead><tbody>${recent.map(r=>{const p=pctOf(r);return `<tr><td>${esc(uname(r.student))}</td><td style="font-size:13px">${esc(Assessment(r.AssessmentId).title)}</td><td class="${pc(p.pct)}">${p.pct.toFixed(0)}%</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">No submissions yet.</div>')+`</div>`;
  },
  tstudents(){
   return panel('Students','الطلاب',`<div class="tw"><table><thead><tr><th>Name</th><th>Username</th><th>Level</th>${COURSES.map(c=>`<th>${c.en}</th>`).join('')}<th>Action</th></tr></thead><tbody>${students().map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.u)}</td><td>${esc(s.level)}</td>${COURSES.map(c=>{const a=courseAvg(s.u,c.id);return a==null?'<td class="n">–</td>':`<td class="${pc(a)}">${a.toFixed(0)}%</td>`}).join('')}<td><button class="btn blue sm" onclick="studentDetail('${s.u}')">View</button> <button class="btn red sm" onclick="delStudent('${s.u}')">Remove</button></td></tr>`).join('')}</tbody></table></div>`,`<button class="btn amber" onclick="studentForm()">+ Add Student</button>`);
@@ -359,12 +359,12 @@ const VIEWS={
  tcourses(){
   return panel('Courses & Materials','المقررات',COURSES.map(c=>`<div class="panel" style="box-shadow:none;border:1px solid #0003"><header style="padding:12px 18px"><h3 style="font-size:20px">${c.en} · <span class="ar">${c.ar}</span></h3><button class="btn amber sm" onclick="matForm('${c.id}')">+ Add Material</button></header><div class="body">${(db.materials[c.id]||[]).length?`<div class="tw"><table><tbody>${db.materials[c.id].map((m,i)=>`<tr><td style="text-align:left">${esc(m.t)}</td><td><span class="pill">${esc(m.k)}</span></td><td><a class="btn sm" href="${esc(m.url)}" target="_blank">Open</a> <button class="btn red sm" onclick="delMat('${c.id}',${i})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No materials yet.</div>'}</div></div>`).join(''));
  },
- tquizzes(){
-  return panel('Quizzes','کوئز',`<div class="tw"><table><thead><tr><th>Title</th><th>Course</th><th>Start</th><th>End</th><th>Qs</th><th>Status</th><th>Submitted</th><th>Action</th></tr></thead><tbody>${[...db.quizzes].sort((a,b)=>b.start-a.start).map(z=>{const s=status(z);return `<tr><td>${esc(z.title)}</td><td>${course(z.course).en}</td><td>${fmt(z.start)}</td><td>${fmt(z.end)}</td><td>${z.questions.length}</td><td><span class="badge ${s}">${{act:'Active',exp:'Expired',up:'Upcoming'}[s]}</span></td><td>${db.results.filter(r=>r.quizId===z.id).length}/${students().length}</td><td><button class="btn blue sm" onclick="quizResults(${z.id})">Results</button> <button class="btn red sm" onclick="delQuiz(${z.id})">Delete</button></td></tr>`}).join('')}</tbody></table></div>`,`<button class="btn amber" onclick="quizForm()">+ Create Quiz</button>`);
+ tAssessments(){
+  return panel('Assessments','کوئز',`<div class="tw"><table><thead><tr><th>Title</th><th>Course</th><th>Start</th><th>End</th><th>Qs</th><th>Status</th><th>Submitted</th><th>Action</th></tr></thead><tbody>${[...db.Assessments].sort((a,b)=>b.start-a.start).map(z=>{const s=status(z);return `<tr><td>${esc(z.title)}</td><td>${course(z.course).en}</td><td>${fmt(z.start)}</td><td>${fmt(z.end)}</td><td>${z.questions.length}</td><td><span class="badge ${s}">${{act:'Active',exp:'Expired',up:'Upcoming'}[s]}</span></td><td>${db.results.filter(r=>r.AssessmentId===z.id).length}/${students().length}</td><td><button class="btn blue sm" onclick="AssessmentResults(${z.id})">Results</button> <button class="btn red sm" onclick="delAssessment(${z.id})">Delete</button></td></tr>`}).join('')}</tbody></table></div>`,`<button class="btn amber" onclick="AssessmentForm()">+ Create Assessment</button>`);
  },
  tresults(){
   const rs=[...db.results].sort((a,b)=>b.date-a.date);
-  return panel('All Results','النتائج',`<div class="tw"><table><thead><tr><th>Student</th><th>Quiz</th><th>Course</th><th>Date</th><th>Score</th><th>%</th><th></th></tr></thead><tbody>${rs.map(r=>{const p=pctOf(r),z=quiz(r.quizId);return `<tr><td>${esc(uname(r.student))}</td><td style="font-size:13px">${esc(z.title)}</td><td>${course(z.course).en}</td><td>${fmt(r.date)}</td><td>${p.score}/${p.total}</td><td class="${pc(p.pct)}">${p.pct.toFixed(1)}%</td><td><button class="btn blue sm" onclick="showResult(${r.id})">Review</button></td></tr>`}).join('')}</tbody></table></div>`);
+  return panel('All Results','النتائج',`<div class="tw"><table><thead><tr><th>Student</th><th>Assessment</th><th>Course</th><th>Date</th><th>Score</th><th>%</th><th></th></tr></thead><tbody>${rs.map(r=>{const p=pctOf(r),z=Assessment(r.AssessmentId);return `<tr><td>${esc(uname(r.student))}</td><td style="font-size:13px">${esc(z.title)}</td><td>${course(z.course).en}</td><td>${fmt(r.date)}</td><td>${p.score}/${p.total}</td><td class="${pc(p.pct)}">${p.pct.toFixed(1)}%</td><td><button class="btn blue sm" onclick="showResult(${r.id})">Review</button></td></tr>`}).join('')}</tbody></table></div>`);
  },
  tnotes(){
   return panel('Announcements','اعلانات',`<label>New announcement</label><textarea id="nt" placeholder="Write a message visible to all students..."></textarea><button class="btn maroon" style="margin-top:10px" onclick="postNote()">📢 Post</button><hr>${[...db.notes].sort((a,b)=>b.date-a.date).map(n=>`<div class="note">${esc(n.text)}<small>${esc(n.by)} · ${fmt(n.date)} <a href="#" onclick="delNote(${n.id});return false" style="color:var(--red)">delete</a></small></div>`).join('')}`);
@@ -380,20 +380,20 @@ function showMaterials(cid){
   const c=course(cid),m=db.materials[cid]||[];
   openModal(`${c.en} – Materials`,m.length?`<div class="tw"><table><tbody>${m.map(x=>`<tr><td style="text-align:left">${esc(x.t)}</td><td><span class="pill">${esc(x.k)}</span></td><td><a class="btn sm" href="${esc(x.url)}" target="_blank">Open</a></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No materials uploaded yet.</div>');
 }
-function takeQuiz(id){
-  const z=quiz(id);
-  if(status(z)!=='act')return toast('This quiz is not open');
-  if(db.results.some(r=>r.quizId===id&&r.student===me.u))return toast('Already submitted');
-  openModal(esc(z.title),`<p><small>Ends: ${fmt(z.end)} (Makkah time)</small></p>${z.questions.map((x,i)=>`<div class="q"><p>${i+1}. ${esc(x.q)}</p>${x.opts.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"><span class="ar" style="font-size:19px;direction:auto">${esc(o)}</span></label>`).join('')}</div>`).join('')}<button class="btn full" onclick="submitQuiz(${id})">Submit Quiz</button>`);
+function takeAssessment(id){
+  const z=Assessment(id);
+  if(status(z)!=='act')return toast('This Assessment is not open');
+  if(db.results.some(r=>r.AssessmentId===id&&r.student===me.u))return toast('Already submitted');
+  openModal(esc(z.title),`<p><small>Ends: ${fmt(z.end)} (Makkah time)</small></p>${z.questions.map((x,i)=>`<div class="q"><p>${i+1}. ${esc(x.q)}</p>${x.opts.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"><span class="ar" style="font-size:19px;direction:auto">${esc(o)}</span></label>`).join('')}</div>`).join('')}<button class="btn full" onclick="submitAssessment(${id})">Submit Assessment</button>`);
 }
-function submitQuiz(id){
-  const z=quiz(id),ans=[];
+function submitAssessment(id){
+  const z=Assessment(id),ans=[];
   for(let i=0;i<z.questions.length;i++){const c=document.querySelector(`input[name=q${i}]:checked`);if(!c)return toast(`Please answer question ${i+1}`);ans.push(+c.value)}
-  const r={id:Date.now(),quizId:id,student:me.u,answers:ans,date:Date.now()};
+  const r={id:Date.now(),AssessmentId:id,student:me.u,answers:ans,date:Date.now()};
   db.results.push(r);save();closeModal();showResult(r.id);render();
 }
 function showResult(rid){
-  const r=db.results.find(x=>x.id===rid),z=quiz(r.quizId),p=pctOf(r);
+  const r=db.results.find(x=>x.id===rid),z=Assessment(r.AssessmentId),p=pctOf(r);
   openModal(esc(z.title),`<p style="font-size:20px"><b>Score: ${p.score}/${p.total} (${p.pct.toFixed(1)}%)</b>${me.role==='teacher'?` – ${esc(uname(r.student))}`:''}</p>${z.questions.map((x,i)=>`<div class="q"><p>${i+1}. ${esc(x.q)}</p>${x.opts.map((o,j)=>`<div class="opt ${j===x.ans?'ok':(j===r.answers[i]?'bad':'')}"><span class="ar" style="font-size:19px;direction:auto">${esc(o)}</span>${j===x.ans?' ✔':''}${j===r.answers[i]&&j!==x.ans?' ✘ (your answer)':''}</div>`).join('')}</div>`).join('')}`);
 }
 function vocabForm(id){
@@ -423,7 +423,7 @@ function saveStudent(){
 function delStudent(u){if(confirm('Remove this student and their results?')){db.users=db.users.filter(x=>x.u!==u);db.results=db.results.filter(r=>r.student!==u);db.vocab=db.vocab.filter(v=>v.student!==u);save();render()}}
 function studentDetail(u){
   const s=db.users.find(x=>x.u===u),rs=resultsOf(u);
-  openModal(esc(s.name),`<p>${esc(s.level)} · username <code>${esc(s.u)}</code> · vocabulary words: <b>${db.vocab.filter(v=>v.student===u).length}</b></p><div class="bars">${COURSES.map(c=>`<div class="r"><span>${c.en}</span>${bar(courseAvg(u,c.id))}</div>`).join('')}</div><h4>Quiz history</h4>${rs.length?`<div class="tw"><table><thead><tr><th>Quiz</th><th>%</th><th></th></tr></thead><tbody>${rs.map(r=>{const p=pctOf(r);return `<tr><td style="font-size:13px">${esc(quiz(r.quizId).title)}</td><td class="${pc(p.pct)}">${p.pct.toFixed(0)}%</td><td><button class="btn blue sm" onclick="showResult(${r.id})">Review</button></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">No quizzes taken.</div>'}`);
+  openModal(esc(s.name),`<p>${esc(s.level)} · username <code>${esc(s.u)}</code> · vocabulary words: <b>${db.vocab.filter(v=>v.student===u).length}</b></p><div class="bars">${COURSES.map(c=>`<div class="r"><span>${c.en}</span>${bar(courseAvg(u,c.id))}</div>`).join('')}</div><h4>Assessment history</h4>${rs.length?`<div class="tw"><table><thead><tr><th>Assessment</th><th>%</th><th></th></tr></thead><tbody>${rs.map(r=>{const p=pctOf(r);return `<tr><td style="font-size:13px">${esc(Assessment(r.AssessmentId).title)}</td><td class="${pc(p.pct)}">${p.pct.toFixed(0)}%</td><td><button class="btn blue sm" onclick="showResult(${r.id})">Review</button></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">No Assessments taken.</div>'}`);
 }
 function matForm(cid){
   openModal(`Add material – ${course(cid).en}`,`<label>Title</label><input id="mt"><label>Type</label><select id="mk"><option>PDF</option><option>Video</option><option>Link</option><option>Audio</option></select><label>URL</label><input id="mu" placeholder="https://..."><button class="btn full" onclick="saveMat('${cid}')">Add</button>`,'460px');
@@ -432,12 +432,12 @@ function saveMat(cid){const t=$('#mt').value.trim();if(!t)return toast('Title re
 function delMat(cid,i){db.materials[cid].splice(i,1);save();render()}
 
 let qCount=0;
-function quizForm(){
+function AssessmentForm(){
   const loc=t=>{const d=new Date(t);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
   qCount=0;
-  openModal('Create Quiz',`<label>Quiz title</label><input id="zt" placeholder="e.g. Sarf – Mudari patterns – Week 4">
+  openModal('Create Assessment',`<label>Assessment title</label><input id="zt" placeholder="e.g. Sarf – Mudari patterns – Week 4">
    <div class="row"><div><label>Course</label><select id="zc">${COURSES.map(c=>`<option value="${c.id}">${c.en}</option>`).join('')}</select></div><div><label>Start</label><input type="datetime-local" id="zs" value="${loc(Date.now())}"></div><div><label>End</label><input type="datetime-local" id="ze" value="${loc(Date.now()+7*DAY)}"></div></div>
-   <h4>Questions</h4><div id="qs"></div><button class="btn ghost" onclick="addQ()">+ Add question</button><button class="btn full" onclick="saveQuiz()">Publish Quiz</button>`,'820px');
+   <h4>Questions</h4><div id="qs"></div><button class="btn ghost" onclick="addQ()">+ Add question</button><button class="btn full" onclick="saveAssessment()">Publish Assessment</button>`,'820px');
   addQ();
 }
 function addQ(){
@@ -445,7 +445,7 @@ function addQ(){
   d.innerHTML=`<label>Question ${i+1}</label><input class="qt" placeholder="Question text"><div class="row" style="margin-top:8px">${[0,1,2,3].map(j=>`<input class="qo" placeholder="Option ${String.fromCharCode(65+j)}">`).join('')}</div><label>Correct answer</label><select class="qa"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>`;
   $('#qs').appendChild(d);
 }
-function saveQuiz(){
+function saveAssessment(){
   const t=$('#zt').value.trim();if(!t)return toast('Add a title');
   const s=new Date($('#zs').value).getTime(),e=new Date($('#ze').value).getTime();
   if(!(e>s))return toast('End must be after start');
@@ -457,12 +457,12 @@ function saveQuiz(){
     qs.push({q:text,opts,ans:+b.querySelector('.qa').value});
   }
   if(!qs.length)return toast('Add at least one question');
-  db.quizzes.push({id:Date.now(),title:t,course:$('#zc').value,start:s,end:e,by:me.name,questions:qs});
-  save();closeModal();go('tquizzes');toast('Quiz published ✔');
+  db.Assessments.push({id:Date.now(),title:t,course:$('#zc').value,start:s,end:e,by:me.name,questions:qs});
+  save();closeModal();go('tAssessments');toast('Assessment published ✔');
 }
-function delQuiz(id){if(confirm('Delete this quiz and its results?')){db.quizzes=db.quizzes.filter(z=>z.id!==id);db.results=db.results.filter(r=>r.quizId!==id);save();render()}}
-function quizResults(id){
-  const z=quiz(id),rs=db.results.filter(r=>r.quizId===id);
+function delAssessment(id){if(confirm('Delete this Assessment and its results?')){db.Assessments=db.Assessments.filter(z=>z.id!==id);db.results=db.results.filter(r=>r.AssessmentId!==id);save();render()}}
+function AssessmentResults(id){
+  const z=Assessment(id),rs=db.results.filter(r=>r.AssessmentId===id);
   const missing=students().filter(s=>!rs.some(r=>r.student===s.u));
   openModal(esc(z.title),`${rs.length?`<div class="tw"><table><thead><tr><th>Student</th><th>Score</th><th>%</th><th></th></tr></thead><tbody>${rs.map(r=>{const p=pctOf(r);return `<tr><td>${esc(uname(r.student))}</td><td>${p.score}/${p.total}</td><td class="${pc(p.pct)}">${p.pct.toFixed(0)}%</td><td><button class="btn blue sm" onclick="showResult(${r.id})">Review</button></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">No submissions yet.</div>'}<p><b>Not submitted:</b> ${missing.length?missing.map(s=>esc(s.name)).join(', '):'—'}</p>`);
 }
