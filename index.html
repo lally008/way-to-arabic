@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bayan Arabic Academy – Learning Portal</title>
+<title>Al-Fatir Arabic Academy – Learning Portal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -99,7 +99,7 @@ td.n{opacity:.6}
 <section id="login">
   <div class="login-box">
     <div class="bis">بسم الله الرحمن الرحيم</div>
-    <h1>Bayan Arabic Academy</h1>
+    <h1>Al-Fatir Arabic Academy</h1>
     <p class="sub">Arabic Learning Management Portal &nbsp;|&nbsp; <span class="ar">بوابة تعلم اللغة العربية</span></p>
     <div class="tabs">
       <button id="tabS" class="on" onclick="setTab('student')">🎓 Student</button>
@@ -122,7 +122,7 @@ td.n{opacity:.6}
 
 <!-- APP -->
 <div id="app">
-  <div class="topbar"><button onclick="document.querySelector('aside').classList.toggle('open')">☰</button><b>Bayan Arabic Academy</b></div>
+  <div class="topbar"><button onclick="document.querySelector('aside').classList.toggle('open')">☰</button><b>Al-Fatir Arabic Academy</b></div>
   <aside>
     <h2>Dashboard</h2>
     <div class="role" id="roleLbl"></div>
@@ -138,7 +138,7 @@ td.n{opacity:.6}
 
 <script>
 /* ============ DATA LAYER ============ */
-const KEY='bayan_lms_v1', DAY=86400000;
+const KEY='Al-Fatir_lms_v1', DAY=86400000;
 const COURSES=[
  {id:'nahw',en:'Nahw',ar:'النحو',sub:'Arabic Grammar'},
  {id:'sarf',en:'Sarf',ar:'الصرف',sub:'Morphology'},
@@ -152,10 +152,10 @@ function seed(){
   const n=Date.now();
   const d={
     users:[
-      {u:'student',p:'student123',role:'student',name:'Ayesha Khan',email:'ayesha@example.com',level:'Level 1',joined:'2026-09-20'},
-      {u:'omar',p:'omar123',role:'student',name:'Omar Farooq',email:'omar@example.com',level:'Level 1',joined:'2026-09-22'},
-      {u:'sara',p:'sara123',role:'student',name:'Sara Ahmed',email:'sara@example.com',level:'Level 2',joined:'2026-09-25'},
-      {u:'teacher',p:'teacher123',role:'teacher',name:'Ustadh Nabeel',email:'nabeel@example.com'}
+      {u:'student',p:'student123',role:'student',name:'Esha Mudassir',email:'ayesha@example.com',level:'Level 1',joined:'2026-09-20'},
+      {u:'omar',p:'omar123',role:'student',name:'Maira Ammar',email:'omar@example.com',level:'Level 1',joined:'2026-09-22'},
+      {u:'sara',p:'sara123',role:'student',name:'Abdul Moiz',email:'sara@example.com',level:'Level 2',joined:'2026-09-25'},
+      {u:'teacher',p:'teacher123',role:'teacher',name:'Ustadh Rukhshan',email:'Rukhshan@example.com'}
     ],
     materials:{
       nahw:[{t:'Lesson 1 – Ism, Fi\'l, Harf',k:'PDF',url:'#'},{t:'Lesson 2 – Marfoo\' & Mansoob',k:'Video',url:'#'},{t:'I\'rab practice sheet',k:'PDF',url:'#'}],
@@ -166,19 +166,19 @@ function seed(){
       ia:[{t:'Short reading passages – set 1',k:'PDF',url:'#'},{t:'Weekly writing prompts',k:'PDF',url:'#'}]
     },
     quizzes:[
-      {id:1,title:'Nahw – Ism, Fi\'l & Harf – Week 1',course:'nahw',start:n-21*DAY,end:n-14*DAY,by:'Ustadh Nabeel',questions:[
+      {id:1,title:'Nahw – Ism, Fi\'l & Harf – Week 1',course:'nahw',start:n-21*DAY,end:n-14*DAY,by:'Ustadh Rukhshan',questions:[
         q('كَتَبَ is a…',['Ism','Fi\'l','Harf','Damir'],1),q('"في" is a…',['Ism','Fi\'l','Harf','Sifa'],2),q('كِتَاب is a…',['Ism','Fi\'l','Harf','Amr'],0),q('Which one is a Harf?',['مَسْجِد','ذَهَبَ','مِنْ','طَالِب'],2)]},
-      {id:2,title:'Sarf – Madi patterns – Week 1',course:'sarf',start:n-21*DAY,end:n-14*DAY,by:'Ustadh Nabeel',questions:[
+      {id:2,title:'Sarf – Madi patterns – Week 1',course:'sarf',start:n-21*DAY,end:n-14*DAY,by:'Ustadh Rukhshan',questions:[
         q('The root of كَاتِب is…',['ك ت ب','ك ا ت','ت ب ك','ب ت ك'],0),q('فَعَلَ is the pattern of…',['Present','Past (3rd m.s.)','Command','Noun of place'],1),q('How many letters are in a triliteral root?',['2','3','4','5'],1)]},
-      {id:3,title:'Vocabulary – Daily life nouns – Week 2',course:'vocab',start:n-14*DAY,end:n-7*DAY,by:'Ustadh Nabeel',questions:[
+      {id:3,title:'Vocabulary – Daily life nouns – Week 2',course:'vocab',start:n-14*DAY,end:n-7*DAY,by:'Ustadh Rukhshan',questions:[
         q('بَيْت means…',['House','Book','Water','Door'],0),q('"Water" in Arabic is…',['مَاء','نَار','شَمْس','قَلَم'],0),q('كِتَاب means…',['Pen','Book','Teacher','Mosque'],1),q('"Door" in Arabic is…',['بَاب','بَيْت','نَهْر','وَلَد'],0)]},
-      {id:4,title:'Nahw – Marfoo\' & Mansoob – Week 3',course:'nahw',start:n-2*DAY,end:n+5*DAY,by:'Ustadh Nabeel',questions:[
+      {id:4,title:'Nahw – Marfoo\' & Mansoob – Week 3',course:'nahw',start:n-2*DAY,end:n+5*DAY,by:'Ustadh Rukhshan',questions:[
         q('The subject of a verbal sentence (Fa\'il) is…',['Marfoo\'','Mansoob','Majroor','Majzoom'],0),q('The object (Maf\'ool bihi) is…',['Marfoo\'','Mansoob','Majroor','Mabni'],1),q('A noun after a preposition is…',['Marfoo\'','Mansoob','Majroor','Majzoom'],2)]},
-      {id:5,title:'Tarkeeb – Jumla Ismiyyah – Week 3',course:'tarkeeb',start:n-2*DAY,end:n+5*DAY,by:'Ustadh Nabeel',questions:[
+      {id:5,title:'Tarkeeb – Jumla Ismiyyah – Week 3',course:'tarkeeb',start:n-2*DAY,end:n+5*DAY,by:'Ustadh Rukhshan',questions:[
         q('A Jumla Ismiyyah begins with…',['A verb','A noun','A particle only','Anything'],1),q('In "الطَّالِبُ مُجْتَهِدٌ" the Mubtada is…',['الطَّالِبُ','مُجْتَهِدٌ','Both','None'],0),q('In the same sentence, the Khabar is…',['الطَّالِبُ','مُجْتَهِدٌ','Both','None'],1)]},
       {id:6,title:'Quranic Comprehension – Surah Al-Asr – Week 3',course:'qc',start:n-1*DAY,end:n+6*DAY,by:'Admin',questions:[
         q('"وَالْعَصْرِ" begins with which kind of waw?',['Waw al-qasam (oath)','Waw al-atf','Waw al-hal','Waw al-jama\'a'],0),q('"خُسْر" means…',['Loss','Gain','Patience','Truth'],0),q('"الصَّبْر" means…',['Patience','Time','Truth','Faith'],0)]},
-      {id:7,title:'Independent Application – Read & Answer #1 – Week 3',course:'ia',start:n-1*DAY,end:n+6*DAY,by:'Ustadh Nabeel',questions:[
+      {id:7,title:'Independent Application – Read & Answer #1 – Week 3',course:'ia',start:n-1*DAY,end:n+6*DAY,by:'Ustadh Rukhshan',questions:[
         q('Translate: ذَهَبَ الطَّالِبُ إِلَى المَسْجِدِ',['The student went to the mosque','The student read the book','The teacher wrote','The mosque is big'],0),q('Choose the correct Arabic: "The book is on the table"',['الكِتَابُ عَلَى الطَّاوِلَةِ','الكِتَابُ فِي البَيْتِ','الطَّاوِلَةُ كِتَابٌ','كِتَابٌ مِنَ المَاءِ'],0)]}
     ],
     results:[
@@ -196,8 +196,8 @@ function seed(){
       {id:3,student:'student',word:'مَسْجِد',meaning:'Mosque',date:'2026-10-27',remarks:'Revise plural'}
     ],
     notes:[
-      {id:1,text:'Assalamu alaikum! Week 3 quizzes are now open. Please complete them before Tuesday.',date:n-1*DAY,by:'Ustadh Nabeel'},
-      {id:2,text:'Live Q&A session on Nahw this Friday after Isha (GMT+3).',date:n-3*DAY,by:'Ustadh Nabeel'}
+      {id:1,text:'Assalamu alaikum! Week 3 quizzes are now open. Please complete them before Tuesday.',date:n-1*DAY,by:'Ustadh Rukhshan'},
+      {id:2,text:'Live Q&A session on Nahw this Friday after Isha (GMT+3).',date:n-3*DAY,by:'Ustadh Rukhshan'}
     ],
     feedback:[{id:1,student:'omar',text:'Could we have more practice sheets for I\'rab?',date:n-4*DAY}],
     glossary:[
@@ -218,7 +218,7 @@ function seed(){
 let db; try{db=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){db=seed()}
 const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
 let me=null, view='', tab='student';
-try{const s=sessionStorage.getItem('bayan_me'); if(s) me=db.users.find(u=>u.u===s)}catch(e){}
+try{const s=sessionStorage.getItem('Al-Fatir_me'); if(s) me=db.users.find(u=>u.u===s)}catch(e){}
 
 /* ============ HELPERS ============ */
 const $=s=>document.querySelector(s);
@@ -249,12 +249,12 @@ function doLogin(e){
   e.preventDefault();
   const u=db.users.find(x=>x.u===$('#lu').value.trim().toLowerCase()&&x.p===$('#lp').value&&x.role===tab);
   if(!u){$('#lerr').textContent='Invalid username/password for the selected role.';return false}
-  me=u;try{sessionStorage.setItem('bayan_me',u.u)}catch(e){}
+  me=u;try{sessionStorage.setItem('Al-Fatir_me',u.u)}catch(e){}
   boot();return false;
 }
-function logout(){me=null;try{sessionStorage.removeItem('bayan_me')}catch(e){}$('#app').style.display='none';$('#login').style.display='flex'}
-function toggleDark(){document.body.classList.toggle('dark');try{localStorage.setItem('bayan_dark',document.body.classList.contains('dark')?1:0)}catch(e){}}
-try{if(localStorage.getItem('bayan_dark')==='1')document.body.classList.add('dark')}catch(e){}
+function logout(){me=null;try{sessionStorage.removeItem('Al-Fatir_me')}catch(e){}$('#app').style.display='none';$('#login').style.display='flex'}
+function toggleDark(){document.body.classList.toggle('dark');try{localStorage.setItem('Al-Fatir_dark',document.body.classList.contains('dark')?1:0)}catch(e){}}
+try{if(localStorage.getItem('Al-Fatir_dark')==='1')document.body.classList.add('dark')}catch(e){}
 
 /* ============ NAV ============ */
 const NAV={
